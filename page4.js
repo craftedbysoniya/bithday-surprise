@@ -1,96 +1,186 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Beautiful Memories ❤️</title>
-    <link rel="stylesheet" href="page4.css">
-</head>
-<body>
+// MEMORY BALLOONS
 
-    <!-- MEMORY BALLOONS SECTION -->
-    <section id="memorySection" class="memory-section">
+const balloons = document.querySelectorAll(".balloon");
+const photoPopup = document.getElementById("photoPopup");
+const popupImage = document.getElementById("popupImage");
+const popupCaption = document.getElementById("popupCaption");
+const closePhoto = document.getElementById("closePhoto");
 
-        <h1>Memory Balloons</h1>
+// PHOTO POPUP FUNCTION
+function openPhotoPopup(src, caption) {
+    if (!photoPopup || !popupImage || !popupCaption) return;
 
-        <div class="balloon-container">
-            <div class="balloon" data-photo="photo1.jpeg" data-caption="Our beautiful memory ❤️"></div>
-            <div class="balloon" data-photo="photo2.jpeg" data-caption="A moment to remember 💗"></div>
-            <div class="balloon" data-photo="photo3.jpeg" data-caption="My favourite memory ✨"></div>
-            <div class="balloon" data-photo="photo4.jpeg" data-caption="Forever special ❤️"></div>
-            <div class="balloon" data-photo="photo5.jpeg" data-caption="You and me 💕"></div>
-        </div>
+    popupImage.src = src;
+    popupCaption.textContent = caption;
+    photoPopup.style.display = "flex";
+}
 
-    </section>
+function hidePhotoPopup() {
+    if (!photoPopup) return;
 
-    <!-- PHOTO POPUP -->
-    <div id="photoPopup" class="photo-popup">
-        <div class="photo-card">
-            <button id="closePhoto" class="close-btn">×</button>
-            <img id="popupImage" src="" alt="Our memory">
-            <p id="popupCaption"></p>
-            <span>🧸</span>
-        </div>
-    </div>
+    photoPopup.style.display = "none";
 
-    <!-- OUR GALLERY SECTION -->
-    <section id="gallerySection" class="gallery-section">
+    if (popupImage) {
+        popupImage.src = "";
+    }
+}
 
-        <h1>Our Gallery</h1>
-        <p>Drag to explore our memories ✨</p>
+// BALLOON CLICK
+balloons.forEach((balloon) => {
+    balloon.addEventListener("click", () => {
+        const photo = balloon.dataset.photo;
+        const caption = balloon.dataset.caption;
 
-        <div class="gallery-container">
-            <img src="photos/photo1.jpeg" alt="Memory 1">
-            <img src="photos/photo2.jpeg" alt="Memory 2">
-            <img src="photos/photo3.jpeg" alt="Memory 3">
-            <img src="photos/photo4.jpeg" alt="Memory 4">
-            <img src="photos/photo5.jpeg" alt="Memory 5">
-        </div>
+        openPhotoPopup("photos/" + photo, caption);
+    });
+});
 
-        <p class="gallery-hint">Hover a photo to read its story</p>
+// CLOSE PHOTO
+if (closePhoto) {
+    closePhoto.addEventListener("click", hidePhotoPopup);
+}
 
-    </section>
+if (photoPopup) {
+    photoPopup.addEventListener("click", (event) => {
+        if (event.target === photoPopup) {
+            hidePhotoPopup();
+        }
+    });
+}
 
-    <!-- LETTERS SECTION -->
-    <section id="lettersSection" class="letters-section">
+// GALLERY PHOTOS
+const galleryImages = document.querySelectorAll(".gallery-container img");
 
-        <h1>Letters For You</h1>
-        <p>Click an envelope to open ❤️</p>
+galleryImages.forEach((image) => {
+    image.addEventListener("click", () => {
+        openPhotoPopup(image.src, "Our beautiful memory ❤️");
+    });
 
-        <div class="envelope-container">
-            <div class="envelope" data-letter="1">Letter #1 💌</div>
-            <div class="envelope" data-letter="2">Letter #2 💌</div>
-            <div class="envelope" data-letter="3">Letter #3 💌</div>
-        </div>
+    image.addEventListener("error", () => {
+        console.error("Photo not found:", image.src);
+    });
+});
 
-        <!-- NEXT PAGE BUTTON -->
-        <a href="page5.html" style="
-            display: inline-block;
-            margin-top: 35px;
-            padding: 14px 28px;
-            background: #800020;
-            color: white;
-            text-decoration: none;
-            border-radius: 30px;
-            font-size: 15px;
-            font-family: 'Segoe UI', sans-serif;
-            cursor: pointer;
-        ">
-            Continue to Next Surprise ❤️
-        </a>
+// GALLERY DRAG - MOUSE AND TOUCH
+const gallery = document.querySelector(".gallery-container");
 
-    </section>
+if (gallery) {
+    let isDragging = false;
+    let startX = 0;
+    let scrollLeft = 0;
 
-    <!-- LETTER POPUP -->
-    <div id="letterPopup" class="letter-popup">
-        <div class="letter-paper">
-            <button id="closeLetter" class="close-btn">×</button>
-            <div class="bow">🎀</div>
-            <p id="letterText"></p>
-        </div>
-    </div>
+    gallery.addEventListener("mousedown", (event) => {
+        isDragging = true;
+        startX = event.pageX;
+        scrollLeft = gallery.scrollLeft;
+        gallery.classList.add("dragging");
+    });
 
-    <script src="page4.js"></script>
-</body>
-</html>
+    gallery.addEventListener("mouseup", () => {
+        isDragging = false;
+        gallery.classList.remove("dragging");
+    });
+
+    gallery.addEventListener("mouseleave", () => {
+        isDragging = false;
+        gallery.classList.remove("dragging");
+    });
+
+    gallery.addEventListener("mousemove", (event) => {
+        if (!isDragging) return;
+
+        event.preventDefault();
+
+        const distance = (event.pageX - startX) * 1.5;
+        gallery.scrollLeft = scrollLeft - distance;
+    });
+}
+
+// LETTER CONTENTS
+
+const letters = {
+    1: `My dearest,
+
+Intha special day-la unakku onnu sollanum. Un kooda spend panna ovvoru moment-um en life-la enakku kidaicha azhagana gift. Nee sirikkumbothu enakku romba happy-ah irukkum. Un smile mattum podhum, enoda whole day-ah beautiful-ah maatha.
+
+Un kooda irukkura chinna chinna moments kooda enakku romba special. Eppovume ippadiye happy-ah sirichittu iru.
+
+Happy Birthday, my favourite person! ❤️`,
+
+    2: `My favourite person,
+
+Un kooda irukkura ovvoru chinna moment-um enakku oru beautiful memory. Namma pesura conversations, silly fights, random laughs, namma share pannura chinna chinna moments ellame enakku romba precious.
+
+Enakku perfect days venam. Un kooda innum neraya beautiful memories create pannanum. Future-la intha memories-ah nenachu rendu perum sirikkanum.
+
+Nee enoda favourite memory mattum illa, eppovume enoda favourite person-um neethan! ❤️`,
+
+    3: `My love,
+
+Intha birthday-la unakku neraya happiness, success and peace kidaikkanum nu manasara wish panren. Nee work pannura ovvoru dream-um kandippa achieve pannanum.
+
+Un mela eppovume confidence lose pannidadha. Unnaala neraya achieve panna mudiyum. Life-la evlo challenges vanthalum strong-ah face pannu. Eppovume happy-ah iru, un dreams-ah follow pannu.
+
+Unakku ellamey best-ah nadakkanum. Stay happy, stay blessed, my Prince. ❤️`
+};
+
+// LETTER OPENING
+
+const envelopes = document.querySelectorAll(".envelope");
+const letterPopup = document.getElementById("letterPopup");
+const letterText = document.getElementById("letterText");
+const closeLetter = document.getElementById("closeLetter");
+
+let typingTimer = null;
+
+function closeLetterPopup() {
+    if (letterPopup) {
+        letterPopup.style.display = "none";
+    }
+
+    clearInterval(typingTimer);
+
+    if (letterText) {
+        letterText.textContent = "";
+    }
+}
+
+envelopes.forEach((envelope) => {
+    envelope.addEventListener("click", () => {
+        const number = envelope.dataset.letter;
+        const message = letters[number];
+
+        if (!message || !letterPopup || !letterText) return;
+
+        clearInterval(typingTimer);
+
+        letterText.textContent = "";
+        letterPopup.style.display = "flex";
+
+        let index = 0;
+
+        typingTimer = setInterval(() => {
+            if (index < message.length) {
+                letterText.textContent += message.charAt(index);
+                index++;
+            } else {
+                clearInterval(typingTimer);
+            }
+        }, 35);
+    });
+});
+
+if (closeLetter) {
+    closeLetter.addEventListener("click", closeLetterPopup);
+}
+
+if (letterPopup) {
+    letterPopup.addEventListener("click", (event) => {
+        if (event.target === letterPopup) {
+            closeLetterPopup();
+        }
+    });
+}
+
+console.log("Page 4 JavaScript loaded successfully ❤️");
