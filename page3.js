@@ -10,6 +10,20 @@ const loadingText = document.getElementById("loadingText");
 
 const correctCode = "2508";
 
+let canGoNext = false;
+
+
+// TOUCH SCREEN TO OPEN PAGE 4
+
+finalScreen.addEventListener("click", () => {
+    if (canGoNext) {
+        window.location.href = "page4.html";
+    }
+});
+
+
+// SECRET CODE INPUT
+
 codeInputs.forEach((input, index) => {
     input.addEventListener("input", () => {
         input.value = input.value.replace(/\D/g, "").slice(0, 1);
@@ -44,6 +58,9 @@ codeInputs.forEach((input, index) => {
     });
 });
 
+
+// CHECK SECRET CODE
+
 function checkCode() {
     const enteredCode = Array.from(codeInputs)
         .map(input => input.value)
@@ -72,6 +89,9 @@ function checkCode() {
     }
 }
 
+
+// START SURPRISE
+
 function startSurprise() {
     birthdayCard.classList.add("fade-out");
 
@@ -85,6 +105,9 @@ function startSurprise() {
         showLoadingMessages();
     }, 1800);
 }
+
+
+// LOADING MESSAGES
 
 const messages = [
     "Someone special has arrived...",
@@ -105,6 +128,8 @@ function showLoadingMessages() {
         } else {
             loadingScreen.classList.add("hidden");
             finalScreen.classList.remove("hidden");
+
+            canGoNext = true;
         }
     }
 

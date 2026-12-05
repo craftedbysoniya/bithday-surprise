@@ -13,6 +13,7 @@ const enterButton = document.getElementById("enterButton");
 
 const effects = document.getElementById("effects");
 
+
 // COUNTDOWN: 3, 2, 1
 
 const numbers = ["3", "2", "1"];
@@ -150,10 +151,10 @@ function startConfetti() {
 }
 
 
-// ENTER BUTTON
+// ENTER BUTTON - CONNECT TO PAGE 2
 
 enterButton.addEventListener("click", () => {
 
-    alert("Next page will be added soon! ❤️");
+    window.location.href = "page2.html";
 
 });

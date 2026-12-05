@@ -13,6 +13,16 @@ const loveTitle = document.getElementById("loveTitle");
 const loveMessage = document.getElementById("loveMessage");
 
 let surpriseStarted = false;
+let canGoNext = false;
+
+
+// SCREEN TOUCH TO OPEN PAGE 3
+
+loveScene.addEventListener("click", () => {
+    if (canGoNext) {
+        window.location.href = "page3.html";
+    }
+});
 
 
 // HEART CLICK
@@ -174,8 +184,6 @@ function showLoveTitle() {
         }
     ).onfinish = () => {
 
-        // Keep title on screen for 3 seconds
-
         setTimeout(showSpecialMessage, 3000);
     };
 }
@@ -214,6 +222,9 @@ function showSpecialMessage() {
                 easing: "ease-out",
                 fill: "forwards"
             }
-        );
+        ).onfinish = () => {
+
+            canGoNext = true;
+        };
     };
 }
