@@ -206,7 +206,9 @@ button {
 .equalizer span:nth-child(5) { animation-delay: .3s; }
 
 @keyframes equalize {
-    to { height: 30px; }
+    to {
+        height: 30px;
+    }
 }
 
 .lyrics-container {
@@ -438,6 +440,8 @@ button {
     cursor: default;
 }
 
+/* GIFT POPUP */
+
 .gift-popup {
     display: none;
     position: fixed;
@@ -461,10 +465,13 @@ button {
     border-radius: 20px;
     padding: 45px 25px 30px;
     position: relative;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     font-size: 20px;
     line-height: 1.6;
+    text-align: center;
 }
 
 .close-btn {
@@ -473,8 +480,35 @@ button {
     top: 10px;
     background: transparent;
     color: #71354b;
-    font-size: 28px;
+    font-size: 30px;
+    line-height: 1;
+    padding: 3px 8px;
 }
+
+.close-btn:hover {
+    color: #d43f70;
+    transform: scale(1.1);
+}
+
+.close-bottom-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 35px;
+    border: none;
+    border-radius: 25px;
+    background: #e75480;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-bottom-btn:hover {
+    background: #c93668;
+    transform: scale(1.05);
+}
+
+/* ALL GIFTS FOUND */
 
 .all-gifts-found {
     display: none;
@@ -491,12 +525,39 @@ button {
 .birthday-message-section {
     background: linear-gradient(140deg, #320b20, #781e42);
     color: #ffe2b7;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
 }
 
 .birthday-message-section h1 {
     font-family: Georgia, serif;
     font-size: clamp(35px, 8vw, 60px);
     font-style: italic;
+}
+
+/* TAP FOR NEXT NOTE */
+
+#birthdayTapNote {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #ffe2b7;
+    text-shadow: 0 0 10px #ff91b2;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: noteFade 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes noteFade {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 /* HEART GAME */
@@ -532,15 +593,29 @@ button {
 
 .floating-heart {
     position: absolute;
+    bottom: -55px;
     background: transparent;
+    border: none;
+    padding: 5px;
     font-size: 32px;
-    animation: floatHeart 2.5s ease-in-out infinite alternate;
+    line-height: 1;
     cursor: pointer;
+    animation: floatHeart linear forwards;
+    z-index: 2;
 }
 
 @keyframes floatHeart {
-    from { transform: translateY(0); }
-    to { transform: translateY(-20px); }
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-430px) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 .secret-unlocked {
@@ -559,6 +634,7 @@ button {
 /* MOBILE SCREEN */
 
 @media (max-width: 500px) {
+
     .story-section h1,
     .gifts-section h1 {
         font-size: 34px;
@@ -576,5 +652,10 @@ button {
     .gift-box {
         width: 75px;
         height: 75px;
+    }
+
+    #birthdayTapNote {
+        bottom: 22px;
+        font-size: 12px;
     }
 }

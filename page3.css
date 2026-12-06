@@ -23,6 +23,7 @@ body {
     display: none !important;
 }
 
+
 /* INTRO SCREEN */
 
 #introScreen {
@@ -99,6 +100,7 @@ body {
     line-height: 1.6;
 }
 
+
 /* FLOATING HEARTS */
 
 .floating-hearts::before,
@@ -123,10 +125,19 @@ body {
 }
 
 @keyframes float {
-    0% { transform: translateY(20px); }
-    50% { transform: translateY(-25px); }
-    100% { transform: translateY(20px); }
+    0% {
+        transform: translateY(20px);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+
+    100% {
+        transform: translateY(20px);
+    }
 }
+
 
 /* LOADING SCREEN */
 
@@ -161,16 +172,33 @@ body {
 }
 
 @keyframes twinkle {
-    from { opacity: 0.35; }
-    to { opacity: 1; }
+    from {
+        opacity: 0.35;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 @keyframes textFade {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+
 /* FINAL SCREEN */
+
+#finalScreen {
+    cursor: pointer;
+}
 
 #finalScreen h1 {
     position: relative;
@@ -185,9 +213,39 @@ body {
 }
 
 @keyframes finalReveal {
-    from { opacity: 0; transform: scale(0.8); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
+
+
+/* TAP FOR NEXT NOTE */
+
+#tapNextNote {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #e8c878;
+    text-shadow: 0 0 10px #d6a94e;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    z-index: 2;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+#tapNextNote.show {
+    opacity: 1;
+}
+
 
 /* FADE */
 
@@ -196,7 +254,11 @@ body {
     transform: scale(0.95);
 }
 
+
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 480px) {
+
     .birthday-card h1 {
         font-size: 27px;
     }
@@ -205,4 +267,14 @@ body {
         width: 43px;
         height: 50px;
     }
+
+    .top-text {
+        font-size: 19px;
+    }
+
+    #tapNextNote {
+        bottom: 22px;
+        font-size: 12px;
+    }
+
 }

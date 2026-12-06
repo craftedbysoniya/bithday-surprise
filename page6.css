@@ -1,4 +1,4 @@
-
+﻿
 * {
     margin: 0;
     padding: 0;
@@ -61,8 +61,8 @@ body {
         linear-gradient(225deg, transparent 50%, #272020 50%) 0 0 / 18px 18px;
 }
 
-
 /* OUR MOVIE */
+
 
 .movie-frame {
     width: fit-content;
@@ -89,6 +89,7 @@ body {
     object-position: center;
     filter: none;
 }
+
 
 /* MAKE A WISH */
 

@@ -10,11 +10,10 @@
 <body>
 
     <!-- MUSIC PLAYER -->
-    <section id="musicSection" class="music-section">
+    <section id="musicSection" class="music-section active">
         <h1>Our Music 🎵</h1>
 
         <div class="music-player">
-
             <div class="album-disc" id="albumDisc">
                 <div class="album-center">❤️</div>
             </div>
@@ -47,8 +46,7 @@
                 <p id="currentLyric">Our special song ❤️</p>
             </div>
 
-            <!-- Corrected music file path -->
-            <audio id="birthdaySong" src="kadhal-kanave.mp3.aac"></audio>
+            <audio id="birthdaySong" src="music/kadhal-kanave.mp3.aac"></audio>
         </div>
 
         <button id="continueToStory">Continue ❤️</button>
@@ -99,7 +97,6 @@
     <section id="constellationSection" class="constellation-section">
 
         <h1>Our Constellation</h1>
-
         <p>Click the three stars to unlock memories ⭐</p>
 
         <div id="constellationArea" class="constellation-area">
@@ -126,7 +123,6 @@
         </div>
 
         <p id="constellationMessage"></p>
-
     </section>
 
 
@@ -139,25 +135,27 @@
         <h2 id="giftCounter">0/5 gifts found</h2>
 
         <div id="giftContainer" class="gift-container">
-
             <button class="gift-box" data-gift="0">🎁</button>
             <button class="gift-box" data-gift="1">💝</button>
             <button class="gift-box" data-gift="2">🎀</button>
             <button class="gift-box" data-gift="3">💎</button>
             <button class="gift-box" data-gift="4">🌹</button>
-
         </div>
 
+        <!-- GIFT POPUP -->
         <div id="giftPopup" class="gift-popup">
 
             <div class="gift-message-card">
 
-                <button id="closeGift" class="close-btn">×</button>
+                <button id="closeGift" class="close-btn" type="button">×</button>
 
                 <p id="giftMessage"></p>
 
-            </div>
+                <button id="closeGiftBottom" class="close-bottom-btn" type="button">
+                    Close
+                </button>
 
+            </div>
         </div>
 
         <div id="allGiftsFound" class="all-gifts-found">
@@ -177,6 +175,8 @@
     <section id="birthdayMessageSection" class="birthday-message-section">
 
         <h1>Happy Birthday babyy ❤️</h1>
+
+        <p id="birthdayTapNote">Tap for Next →</p>
 
     </section>
 
@@ -200,6 +200,7 @@
 
 
     <script src="page5.js"></script>
+    <script src="background-music.js"></script>
 
 </body>
 </html>

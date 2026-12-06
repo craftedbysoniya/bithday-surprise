@@ -1,160 +1,92 @@
 
-// ELEMENTS
+document.addEventListener("DOMContentLoaded", () => {
 
-const countdown = document.getElementById("countdown");
-const birthdayPage = document.getElementById("birthdayPage");
-const countNumber = countdown.querySelector(".count-number");
+    // ELEMENTS
+    const startScreen = document.getElementById("startScreen");
+    const startButton = document.getElementById("startButton");
 
-const cakeSection = document.getElementById("cakeSection");
-const cake = document.getElementById("cake");
+    const countdown = document.getElementById("countdown");
+    const countNumber = countdown.querySelector(".count-number");
 
-const message = document.getElementById("message");
-const enterButton = document.getElementById("enterButton");
+    const birthdayPage = document.getElementById("birthdayPage");
+    const cakeSection = document.getElementById("cakeSection");
+    const cake = document.getElementById("cake");
+    const message = document.getElementById("message");
 
-const effects = document.getElementById("effects");
+    const enterButton = document.getElementById("enterButton");
+    const effects = document.getElementById("effects");
 
+    let started = false;
 
-// COUNTDOWN: 3, 2, 1
+    // INITIAL SCREEN
+    startScreen.style.display = "flex";
+    countdown.style.display = "none";
+    birthdayPage.style.display = "none";
 
-const numbers = ["3", "2", "1"];
-let index = 0;
+    // LET'S START BUTTON
+    startButton.addEventListener("click", () => {
 
-function showCountdown() {
+        if (started) return;
+        started = true;
 
-    countNumber.textContent = numbers[index];
+        // Start Song 1 from the user's button interaction
+        if (window.startBackgroundSong) {
+            window.startBackgroundSong();
+        }
 
-    // Restart animation for every number
-    countNumber.style.animation = "none";
-    void countNumber.offsetWidth;
-    countNumber.style.animation = "slideIn 0.9s ease";
+        startScreen.style.display = "none";
+        countdown.style.display = "flex";
 
-    index++;
+        // COUNTDOWN: 3, 2, 1
+        let count = 3;
+        countNumber.textContent = count;
 
-    if (index < numbers.length) {
-        setTimeout(showCountdown, 1000);
-    } else {
-        setTimeout(() => {
-            countdown.style.display = "none";
-            birthdayPage.style.display = "flex";
+        const timer = setInterval(() => {
+
+            count--;
+
+            if (count > 0) {
+                countNumber.textContent = count;
+            } else {
+                clearInterval(timer);
+
+                countdown.style.display = "none";
+                birthdayPage.style.display = "flex";
+            }
+
         }, 1000);
-    }
-}
 
-showCountdown();
+    });
 
 
-// CAKE CLICK: SHOW BIRTHDAY WISHES
+    // CAKE CLICK
+    cake.addEventListener("click", () => {
 
-let surpriseOpened = false;
+        cakeSection.style.display = "none";
+        message.style.display = "block";
 
-cake.addEventListener("click", () => {
+        // Floating hearts
+        for (let i = 0; i < 20; i++) {
 
-    if (surpriseOpened) return;
+            const heart = document.createElement("span");
 
-    surpriseOpened = true;
+            heart.className = "heart";
+            heart.textContent = "❤️";
 
-    // Hide cake screen
-    cakeSection.style.display = "none";
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+            heart.style.animationDelay = Math.random() * 3 + "s";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
 
-    // Show birthday wishes
-    message.classList.add("show");
+            effects.appendChild(heart);
+        }
 
-    // Start birthday effects
-    startHearts();
-    startConfetti();
-});
-
-
-// FLOATING HEARTS
-
-let heartInterval = null;
-
-function createHeart() {
-
-    const heart = document.createElement("div");
-
-    heart.className = "heart";
-    heart.textContent = "❤️";
-
-    heart.style.left = Math.random() * 100 + "vw";
-
-    heart.style.fontSize =
-        (18 + Math.random() * 22) + "px";
-
-    heart.style.animationDuration =
-        (5 + Math.random() * 5) + "s";
-
-    effects.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 10000);
-}
-
-function startHearts() {
-
-    if (heartInterval) return;
-
-    // Create some hearts immediately
-    for (let i = 0; i < 8; i++) {
-        setTimeout(createHeart, i * 250);
-    }
-
-    heartInterval = setInterval(createHeart, 600);
-}
+    });
 
 
-// FALLING CONFETTI
-
-const colors = [
-    "#ff4d91",
-    "#ffd166",
-    "#06d6a0",
-    "#7b61ff",
-    "#00c2ff",
-    "#ff8c42"
-];
-
-let confettiInterval = null;
-
-function createConfetti() {
-
-    const piece = document.createElement("div");
-
-    piece.className = "confetti";
-
-    piece.style.left = Math.random() * 100 + "vw";
-
-    piece.style.backgroundColor =
-        colors[Math.floor(Math.random() * colors.length)];
-
-    piece.style.animationDuration =
-        (4 + Math.random() * 5) + "s";
-
-    effects.appendChild(piece);
-
-    setTimeout(() => {
-        piece.remove();
-    }, 10000);
-}
-
-function startConfetti() {
-
-    if (confettiInterval) return;
-
-    // Initial burst of confetti
-    for (let i = 0; i < 45; i++) {
-        setTimeout(createConfetti, i * 70);
-    }
-
-    confettiInterval = setInterval(createConfetti, 180);
-}
-
-
-// ENTER BUTTON - CONNECT TO PAGE 2
-
-enterButton.addEventListener("click", () => {
-
-    window.location.href = "page2.html";
+    // ENTER PAGE 2
+    enterButton.addEventListener("click", () => {
+        window.location.href = "page2.html";
+    });
 
 });

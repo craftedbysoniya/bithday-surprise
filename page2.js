@@ -11,13 +11,13 @@ const loveScene = document.getElementById("loveScene");
 
 const loveTitle = document.getElementById("loveTitle");
 const loveMessage = document.getElementById("loveMessage");
+const tapNextNote = document.getElementById("tapNextNote");
 
 let surpriseStarted = false;
 let canGoNext = false;
 
 
-// SCREEN TOUCH TO OPEN PAGE 3
-
+// TOUCH ANYWHERE TO OPEN PAGE 3
 loveScene.addEventListener("click", () => {
     if (canGoNext) {
         window.location.href = "page3.html";
@@ -225,6 +225,7 @@ function showSpecialMessage() {
         ).onfinish = () => {
 
             canGoNext = true;
+            tapNextNote.classList.add("show");
         };
     };
 }

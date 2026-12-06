@@ -196,3 +196,29 @@ body {
         margin: 22px 0;
     }
 }
+
+/* TAP FOR NEXT NOTE */
+
+#tapNextNote {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: #ffb6d0;
+    opacity: 0;
+    text-shadow: 0 0 10px #ff397e;
+    transition: opacity 0.5s ease;
+    pointer-events: auto;
+}
+
+#tapNextNote.show {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    #tapNextNote {
+        bottom: 22px;
+        font-size: 12px;
+    }
+}

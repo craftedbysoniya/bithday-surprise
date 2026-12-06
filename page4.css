@@ -311,3 +311,143 @@ body {
         padding: 60px 22px 30px;
     }
 }
+
+/* =====================================
+   3D ROTATING PHOTO GALLERY
+===================================== */
+
+.gallery-container {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    height: 440px;
+    margin: 65px auto 30px;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    animation: gallerySpin 22s linear infinite;
+}
+
+.gallery-container img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 190px;
+    height: 260px;
+    object-fit: cover;
+    padding: 10px 10px 28px;
+    background: white;
+    border: 8px solid white;
+    border-radius: 4px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    backface-visibility: hidden;
+    transform:
+        translate(-50%, -50%)
+        rotateY(var(--angle))
+        translateZ(330px);
+    transition: transform 0.4s ease;
+}
+
+.gallery-container img:nth-child(1) { --angle: 0deg; }
+.gallery-container img:nth-child(2) { --angle: 72deg; }
+.gallery-container img:nth-child(3) { --angle: 144deg; }
+.gallery-container img:nth-child(4) { --angle: 216deg; }
+.gallery-container img:nth-child(5) { --angle: 288deg; }
+
+@keyframes gallerySpin {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+.gallery-container:hover {
+    animation-play-state: paused;
+}
+
+@media (max-width: 600px) {
+    .gallery-container {
+        height: 350px;
+    }
+
+    .gallery-container img {
+        width: 145px;
+        height: 210px;
+        transform:
+            translate(-50%, -50%)
+            rotateY(var(--angle))
+            translateZ(220px);
+    }
+}
+
+
+/* =====================================
+   FIXED CIRCULAR PHOTO ROTATION
+===================================== */
+
+.gallery-container {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 1000px !important;
+    height: 480px !important;
+    margin: 50px auto 30px !important;
+    perspective: none !important;
+    transform: none !important;
+    transform-style: flat !important;
+    animation: none !important;
+}
+
+.gallery-container img {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 170px !important;
+    height: 230px !important;
+    object-fit: cover !important;
+    padding: 10px 10px 28px !important;
+    background: white !important;
+    border: 5px solid white !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2) !important;
+    backface-visibility: visible !important;
+    transform-origin: center center !important;
+    animation: photoOrbit 25s linear infinite !important;
+}
+
+.gallery-container img:nth-child(1) { animation-delay: 0s !important; }
+.gallery-container img:nth-child(2) { animation-delay: -5s !important; }
+.gallery-container img:nth-child(3) { animation-delay: -10s !important; }
+.gallery-container img:nth-child(4) { animation-delay: -15s !important; }
+.gallery-container img:nth-child(5) { animation-delay: -20s !important; }
+
+@keyframes photoOrbit {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg) translateX(300px) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg) translateX(300px) rotate(-360deg);
+    }
+}
+
+.gallery-container:hover img {
+    animation-play-state: paused !important;
+}
+
+@media (max-width: 600px) {
+    .gallery-container {
+        height: 380px !important;
+    }
+
+    .gallery-container img {
+        width: 115px !important;
+        height: 165px !important;
+    }
+
+    @keyframes photoOrbit {
+        0% {
+            transform: translate(-50%, -50%) rotate(0deg) translateX(135px) rotate(0deg);
+        }
+        100% {
+            transform: translate(-50%, -50%) rotate(360deg) translateX(135px) rotate(-360deg);
+        }
+    }
+}
+
